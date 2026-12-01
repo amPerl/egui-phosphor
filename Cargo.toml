@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/amPerl/egui-phosphor"
 
 [dependencies]
-egui = { version = "0.36", default-features = false }
+egui = { version = "0.38.0", default-features = false }
 
 [features]
 default = ["regular"]
@@ -21,7 +21,7 @@ fill = []
 subset = ["thin", "light", "regular", "bold", "fill"]
 
 [dev-dependencies]
-eframe = "0.36"
+eframe = "0.38.0"
 
 [[example]]
 name = "multiple_variants"
