@@ -1,6 +1,6 @@
 # egui-phosphor changelog
 
-## Unreleased
+## 0.15.0 - 2026-12-03
 
 - Updated to egui 0.38
 - Fixed icons being too high next to text by nudging phosphor back down
