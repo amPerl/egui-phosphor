@@ -78,6 +78,6 @@ impl Variant {
     }
 
     pub fn font_data(&self) -> egui::FontData {
-        egui::FontData::from_static(self.font_bytes())
+        crate::font_data(self.font_bytes())
     }
 }

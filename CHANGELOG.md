@@ -1,5 +1,12 @@
 # egui-phosphor changelog
 
+## Unreleased
+
+- Updated to egui 0.38
+- Fixed icons being too high next to text by nudging phosphor back down
+- Made `Variant::font_bytes` const
+  - [#43](https://github.com/amPerl/egui-phosphor/pull/43) by [@marcoradocchia](https://github.com/marcoradocchia)
+
 ## 0.14.0 - 2026-09-10
 
 - Updated to egui 0.36

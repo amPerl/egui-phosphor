@@ -7,6 +7,17 @@ pub mod subset;
 /// Re-exported for [`subset!`].
 pub use egui;
 
+/// Create [`egui::FontData`] from `bytes`.
+///
+/// egui puts fallback fonts on the text font's baseline, which leaves the icons
+/// off center next to text, this adds compensation for it.
+pub(crate) fn font_data(bytes: &'static [u8]) -> egui::FontData {
+    egui::FontData::from_static(bytes).tweak(egui::FontTweak {
+        y_offset_factor: 0.1,
+        ..Default::default()
+    })
+}
+
 pub fn add_to_fonts(fonts: &mut egui::FontDefinitions, variant: Variant) {
     add_font_bytes_to_fonts(fonts, "phosphor", variant.font_bytes());
 }
@@ -49,9 +60,7 @@ pub fn add_font_bytes_as_family(
     name: &str,
     bytes: &'static [u8],
 ) {
-    fonts
-        .font_data
-        .insert(name.into(), egui::FontData::from_static(bytes).into());
+    fonts.font_data.insert(name.into(), font_data(bytes).into());
 
     let mut keys = fonts
         .families
